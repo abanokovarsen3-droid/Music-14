@@ -1,5 +1,5 @@
 /* MUSICA v14 Service Worker (offline shell cache) */
-const CACHE_NAME = 'musica-v14-shell-v5';
+const CACHE_NAME = 'musica-v14-shell-v6';
 const SHELL_ASSETS = [
   './',
   './index.html',

@@ -656,7 +656,30 @@
     });
     requestAnimationFrame(forceGlassNow);
     pulseMorphGlass(380);
-    renderAll(); if (typeof playerSheet !== "undefined" && playerSheet.classList.contains("open")) renderPlayerSheet();
+  
+  // === iOS Safari Native App Cleanup: prevent browser zoom, loupe & UI selection ===
+  (function () {
+    function isEditableTarget(el) {
+      if (!el || !el.closest) return false;
+      var hit = el.closest('input, textarea, select, [contenteditable="true"]');
+      if (!hit) return false;
+      if (hit.tagName === 'INPUT') {
+        var t = (hit.type || 'text').toLowerCase();
+        return t === 'text' || t === 'search' || t === 'url' || t === 'email' || t === 'number' || t === 'password' || t === 'tel';
+      }
+      return true;
+    }
+    document.addEventListener('gesturestart', function (e) { e.preventDefault(); }, { passive: false });
+    document.addEventListener('gesturechange', function (e) { e.preventDefault(); }, { passive: false });
+    document.addEventListener('selectstart', function (e) {
+      if (!isEditableTarget(e.target)) e.preventDefault();
+    }, true);
+    document.addEventListener('contextmenu', function (e) {
+      if (!isEditableTarget(e.target)) e.preventDefault();
+    });
+  })();
+
+  renderAll(); if (typeof playerSheet !== "undefined" && playerSheet.classList.contains("open")) renderPlayerSheet();
   }
 
   var tabMotion = new api.TabsMotion(
